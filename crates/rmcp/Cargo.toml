@@ -54,7 +54,8 @@ tokio = { version = "1", features = ["sync", "macros", "rt", "time"] }
 futures = "0.3"
 indexmap = { version = "2", features = ["serde"] }
 tracing = { version = "0.1" }
-tokio-util = { version = "0.7" }
+tokio-util = { version = "0.7", features = ["codec"] }
+anyhow = "1.0"
 pin-project-lite = "0.2"
 pastey = { version = "0.2.0", optional = true }
 # oauth2 support
@@ -183,6 +184,7 @@ which-command = [
   "transport-child-process",
   "dep:which",
 ]
+transport-inproc = []
 transport-streamable-http-server = [
   "transport-streamable-http-server-session",
   "server-side-http",

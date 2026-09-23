@@ -30,6 +30,9 @@ pub mod handler;
 pub mod task_manager;
 #[cfg(any(feature = "client", feature = "server"))]
 pub mod transport;
+#[cfg(feature = "server")]
+pub mod worka;
+pub mod worka_ui;
 
 // re-export
 #[cfg(all(feature = "macros", feature = "server"))]

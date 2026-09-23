@@ -93,6 +93,10 @@ pub mod io;
 #[cfg(feature = "transport-io")]
 pub use io::stdio;
 
+#[cfg(feature = "transport-inproc")]
+#[cfg_attr(docsrs, doc(cfg(feature = "transport-inproc")))]
+pub mod inproc;
+
 #[cfg(feature = "auth")]
 pub mod auth;
 #[cfg(feature = "auth-client-credentials-jwt")]
