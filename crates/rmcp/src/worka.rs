@@ -38,7 +38,7 @@ impl std::fmt::Debug for WorkaClient {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct WorkaInvocationMeta {
     pub invocation_id: String,
-    pub ucan: String,
+    pub invocation_capability: String,
 }
 
 impl WorkaInvocationMeta {
@@ -51,18 +51,20 @@ impl WorkaInvocationMeta {
             .map(str::trim)
             .filter(|value| !value.is_empty())
             .ok_or_else(|| anyhow!("Worka MCP request metadata is missing invocation_id"))?;
-        let ucan = context
+        let invocation_capability = context
             .meta
             .0
-            .get("ucan")
+            .get("invocation_capability")
             .and_then(JsonValue::as_str)
             .map(str::trim)
             .filter(|value| !value.is_empty())
-            .ok_or_else(|| anyhow!("Worka MCP request metadata is missing ucan"))?;
+            .ok_or_else(|| {
+                anyhow!("Worka MCP request metadata is missing invocation_capability")
+            })?;
 
         Ok(Self {
             invocation_id: invocation_id.to_string(),
-            ucan: ucan.to_string(),
+            invocation_capability: invocation_capability.to_string(),
         })
     }
 }
@@ -72,7 +74,7 @@ pub struct WorkaSocketRequest {
     pub invocation_id: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub parent_invocation_id: Option<String>,
-    pub ucan: String,
+    pub invocation_capability: String,
     pub cap: Option<String>,
     pub op: String,
     pub args: JsonValue,
@@ -139,7 +141,7 @@ impl WorkaClient {
         self.send_request(WorkaSocketRequest {
             invocation_id: self.next_invocation_id(&meta.invocation_id),
             parent_invocation_id: Some(meta.invocation_id),
-            ucan: meta.ucan,
+            invocation_capability: meta.invocation_capability,
             cap: None,
             op: PACK_CALL.to_string(),
             args: serde_json::json!({"tool": tool, "params": params}),
@@ -164,7 +166,7 @@ impl WorkaClient {
         self.send_request(WorkaSocketRequest {
             invocation_id: self.next_invocation_id(&meta.invocation_id),
             parent_invocation_id: Some(meta.invocation_id),
-            ucan: meta.ucan,
+            invocation_capability: meta.invocation_capability,
             cap: None,
             op: "http.request".to_string(),
             args: serde_json::json!({
